@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b">
+<head>
+  <title>Acervo da praça</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-md">
+    <button type="button" data-toggle="collapse" data-target="#menu" aria-controls="menu" aria-expanded="false">Menu</button>
+    <div id="menu" class="collapse navbar-collapse"><a href="#acervo">Acervo</a></div>
+  </nav>
+  <main id="acervo">
+    <b:section id="principal"><b:widget id="Blog1" type="Blog" locked="true"/></b:section>
+    <button type="button" data-toggle="modal" data-target="#horario">Horário da praça</button>
+    <div class="modal" id="horario" tabindex="-1" aria-labelledby="titulo-horario" aria-hidden="true">
+      <div class="modal-dialog"><div class="modal-content">
+        <h2 id="titulo-horario">Horário da praça</h2>
+        <button type="button" data-dismiss="modal">Fechar</button>
+      </div></div>
+    </div>
+  </main>
+</body>
+</html>

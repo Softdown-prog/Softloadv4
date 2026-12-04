@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b"
+  xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr="http://www.google.com/2005/gml/expr">
+<head>
+  <title><data:blog.title/></title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"/>
+</head>
+<body>
+  <header>
+    <b:section id="cabecalho" showaddelement="no">
+      <b:widget id="Header1" type="Header" locked="true">
+        <b:widget-settings><b:widget-setting name="displayUrl">true</b:widget-setting></b:widget-settings>
+        <b:includable id="main"><a expr:href="data:blog.homepageUrl"><data:blog.title/></a></b:includable>
+      </b:widget>
+    </b:section>
+  </header>
+  <main>
+    <b:section id="conteudo">
+      <b:widget id="Blog1" type="Blog" locked="true"/>
+      <b:widget id="Label1" title="Assuntos" type="Label"/>
+    </b:section>
+  </main>
+</body>
+</html>
