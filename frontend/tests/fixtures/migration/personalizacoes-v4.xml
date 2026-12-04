@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b">
+<head>
+  <title>Caderno da horta</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"/>
+  <b:skin><![CDATA[
+    .cartao-destaque[data-toggle="favorito-local"] { color: #315d38; }
+  ]]></b:skin>
+  <script src="https://example.invalid/teste-migracao-personalizado.js"></script>
+  <script><![CDATA[
+    document.querySelector('[data-toggle="favorito-local"]')?.classList.add('destaque');
+  ]]></script>
+</head>
+<body>
+  <main>
+    <b:section id="receitas"><b:widget id="Blog1" type="Blog"/></b:section>
+    <button type="button" class="cartao-destaque" data-toggle="favorito-local">Favoritar receita</button>
+  </main>
+</body>
+</html>
