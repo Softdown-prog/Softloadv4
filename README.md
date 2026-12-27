@@ -62,3 +62,7 @@ Ver [infraestrutura e deploy](docs/VPS_DEPLOY.md), [pagamentos](docs/PAGAMENTOS.
 Para liberar o checkout e os uploads na VPS após homologar, configure `BLOGGER_ESSENCIAL_CHECKOUT_ENABLED=true` e `SOFTLOAD_LITE_FILES_ENABLED=true` no ambiente do Compose. Os padrões continuam desligados em instalações novas.
 
 Ver [migração Angular](docs/ANGULAR_CANONICO.md) para o mapeamento de rotas, limitações e testes.
+
+## Contato para licenciamento
+
+Para consultas sobre licenciamento de materiais de titularidade da Softdown, escreva para **softloady@gmail.com**. As licenças e permissões existentes permanecem inalteradas.
