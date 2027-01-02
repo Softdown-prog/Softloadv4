@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b">
+<head>
+  <title>Exemplo próprio de jQuery e Ajax</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"/>
+  <script src="https://example.invalid/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://example.invalid/jquery-ui.min.js"></script>
+  <script><![CDATA[
+    window.migrationExecuted = true;
+    $.ajax({ url: 'https://example.invalid/old-api' });
+    jQuery.post('https://example.invalid/old-api');
+  ]]></script>
+  <script type="application/javascript"><![CDATA[
+    const client = new XMLHttpRequest();
+    client.open('GET', 'https://example.invalid/old-api');
+    client.send();
+  ]]></script>
+  <script><![CDATA[
+    const example = '$.ajax() and new XMLHttpRequest()';
+    // jQuery('.post');
+    /* $.getJSON('https://example.invalid/old-api'); */
+  ]]></script>
+  <script type="text/plain">jQuery.ajax(); new XMLHttpRequest();</script>
+</head>
+<body><b:section id="main"><b:widget id="Blog1" type="Blog"/></b:section></body>
+</html>

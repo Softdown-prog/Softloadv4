@@ -1,0 +1,51 @@
+<details class="migration">
+  <summary>Laboratório de Migração</summary>
+  <div class="migration-body">
+    <p>Descubra o que revisar antes de migrar seu tema do Bootstrap 4 para o 5.</p>
+    <label for="migration-xml">Escolher XML do Blogger</label>
+    <input #templateFile id="migration-xml" type="file" accept=".xml,text/xml,application/xml"
+      aria-describedby="migration-note" (change)="select(templateFile)" />
+    <p id="migration-note">Até 2 MB. O arquivo fica no navegador. Nada é enviado, executado ou alterado.</p>
+
+    @if (busy()) { <p role="status">Lendo o XML…</p> }
+    @if (error()) { <p role="alert">{{ error() }}</p> }
+    @if (result(); as report) {
+      <section aria-labelledby="migration-report">
+        <h2 id="migration-report">Resultado do diagnóstico</h2>
+        @if (report.versions.length) {
+          <p>Bootstrap nas referências: <strong>{{ report.versions.join(', ') }}</strong>.</p>
+          @if (report.versions.some(isV4) && report.versions.some(isV5)) {
+            <p>Este tema referencia Bootstrap 4 e 5. Revise quais arquivos ele realmente usa.</p>
+          }
+        } @else {
+          <p>Não encontrei uma referência explícita ao Bootstrap 4 ou 5. Isso não descarta uma cópia local.</p>
+        }
+        <p>{{ report.sections }} {{ report.sections === 1 ? 'seção' : 'seções' }} e {{ report.widgets }} {{ report.widgets === 1 ? 'widget' : 'widgets' }} no XML.</p>
+        @if (report.legacy.length) {
+          <h3>Atributos que merecem revisão</h3>
+          <ul>
+            @for (finding of report.legacy; track finding.name) {
+              <li><code>{{ finding.name }}</code>: {{ finding.count }}</li>
+            }
+          </ul>
+        }
+        @if (report.customScripts) {
+          <p>{{ report.customScripts }} scripts sem versão do Bootstrap identificada. Revise dependências e código personalizado manualmente.</p>
+        }
+        <h3>jQuery e Ajax</h3>
+        @if (report.scripts.jqueryReferences || report.scripts.jqueryInline) {
+          <p>jQuery: {{ report.scripts.jqueryReferences }} referência(s) externa(s) e {{ report.scripts.jqueryInline }} script(s) no XML com indícios de uso.</p>
+        } @else {
+          <p>Sem indícios explícitos de jQuery.</p>
+        }
+        @if (report.scripts.jqueryAjax || report.scripts.xmlHttpRequest) {
+          <p>Ajax: {{ report.scripts.jqueryAjax }} script(s) com chamadas no estilo jQuery e {{ report.scripts.xmlHttpRequest }} com XMLHttpRequest.</p>
+        } @else {
+          <p>Sem indícios explícitos de Ajax legado.</p>
+        }
+        <p>Scripts externos e chamadas indiretas podem exigir revisão manual.</p>
+        <p>Esta etapa só diagnostica. Nenhuma conversão foi aplicada.</p>
+      </section>
+    }
+  </div>
+</details>

@@ -1,6 +1,7 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, inject, OnDestroy, computed, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { MigrationPanel } from './migration/migration-panel';
 import { SoftloadApi, Example, NicheOption, Option } from './api';
 import { INITIAL_EDITOR_FIELDS, fieldsFromExample, restoreEditorFields, type EditorFields } from './editor-state';
 
@@ -34,7 +35,7 @@ const sidebarOptions = [
 @Component({
   standalone: true,
   selector: 'sl-editor',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, MigrationPanel],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './editor.html',
   styleUrl: './editor.css',
